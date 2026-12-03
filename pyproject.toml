@@ -1,0 +1,8 @@
+[project]
+name = "medops-copilot"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = ["langchain-core==1.2.19", "langgraph==1.1.2", "flask==3.1.3"]
+
+[project.optional-dependencies]
+benchmark = ["model2vec==0.7.0"]
