@@ -9,6 +9,6 @@ COPY templates templates
 COPY data data
 RUN useradd --create-home desk && mkdir /records && chown desk /records
 USER desk
-ENV MEDOPS_HOST=0.0.0.0 MEDOPS_DB=/records/requests.sqlite
+ENV MEDOPS_HOST=0.0.0.0 MEDOPS_DB=/records/review-notes.sqlite
 EXPOSE 5050
 CMD ["/app/.venv/bin/python", "app.py"]

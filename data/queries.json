@@ -1,66 +1,218 @@
 [
-  [
-    "inventory badge",
-    "D1"
-  ],
-  [
-    "asset identity",
-    "D1"
-  ],
-  [
-    "asset tag looks wrong",
-    "D1"
-  ],
-  [
-    "identifier does not match",
-    "D1"
-  ],
-  [
-    "calendar mismatch",
-    "D2"
-  ],
-  [
-    "scheduling review",
-    "D2"
-  ],
-  [
-    "appointment dates disagree",
-    "D2"
-  ],
-  [
-    "timetable conflict",
-    "D2"
-  ],
-  [
-    "duplicate archive",
-    "D3"
-  ],
-  [
-    "records reconciliation",
-    "D3"
-  ],
-  [
-    "same filing appears twice",
-    "D3"
-  ],
-  [
-    "repeated historical record",
-    "D3"
-  ],
-  [
-    "ownership handoff",
-    "D4"
-  ],
-  [
-    "assignment review",
-    "D4"
-  ],
-  [
-    "someone else now owns it",
-    "D4"
-  ],
-  [
-    "transfer of responsibility",
-    "D4"
-  ]
+  {
+    "group": "exact",
+    "query": "MDR-18512395",
+    "gold": [
+      "MDR-18512395"
+    ]
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18667521",
+    "gold": [
+      "MDR-18667521"
+    ]
+  },
+  {
+    "group": "exact",
+    "query": "MDR-19548222",
+    "gold": [
+      "MDR-19548222"
+    ]
+  },
+  {
+    "group": "exact",
+    "query": "Z-1872-2024",
+    "gold": [
+      "Z-1872-2024"
+    ]
+  },
+  {
+    "group": "exact",
+    "query": "Z-0615-2025",
+    "gold": [
+      "Z-0615-2025"
+    ]
+  },
+  {
+    "group": "exact",
+    "query": "Z-0600-2025",
+    "gold": [
+      "Z-0600-2025"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "rust on needle guide",
+    "gold": [
+      "Z-0037-2025"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "scans with progressively tilted images",
+    "gold": [
+      "Z-0600-2025",
+      "Z-0601-2025",
+      "Z-0602-2025",
+      "Z-0603-2025",
+      "Z-0604-2025",
+      "Z-0605-2025",
+      "Z-0606-2025",
+      "Z-0607-2025",
+      "Z-0608-2025",
+      "Z-0609-2025",
+      "Z-0610-2025",
+      "Z-0611-2025",
+      "Z-0612-2025",
+      "Z-0613-2025",
+      "Z-0614-2025",
+      "Z-0615-2025",
+      "Z-0616-2025"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "laser light bouncing off scanner housing",
+    "gold": [
+      "Z-1756-2024"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "hand control damaged by impact",
+    "gold": [
+      "Z-0575-2025"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "metal enclosure contacts rotating assembly",
+    "gold": [
+      "Z-1871-2024",
+      "Z-1872-2024"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "unexpected electric shock",
+    "gold": [
+      "MDR-18516424",
+      "MDR-18833006"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "screen shows wrong message",
+    "gold": [
+      "MDR-18426408",
+      "MDR-18667521",
+      "MDR-18667859",
+      "MDR-18669120",
+      "MDR-18727620",
+      "MDR-18869109",
+      "MDR-18870867",
+      "MDR-18876455",
+      "MDR-18892819",
+      "MDR-19047959",
+      "MDR-19050996",
+      "MDR-19088783",
+      "MDR-19126048",
+      "MDR-19142848",
+      "MDR-19281826",
+      "MDR-19300399",
+      "MDR-19300551",
+      "MDR-19301397",
+      "MDR-19387731",
+      "MDR-19387798",
+      "MDR-19421817",
+      "MDR-19441599",
+      "MDR-19445154",
+      "MDR-19445160",
+      "MDR-19461688",
+      "MDR-19467957",
+      "MDR-19547792",
+      "MDR-19549042",
+      "MDR-19549157",
+      "MDR-19549297",
+      "MDR-19549439",
+      "MDR-19554285",
+      "MDR-19554299",
+      "MDR-19554363",
+      "MDR-19756486",
+      "MDR-19761236",
+      "MDR-19826482",
+      "MDR-19883777",
+      "MDR-19883791",
+      "MDR-20007099",
+      "MDR-20112355",
+      "MDR-20112544",
+      "MDR-20218108",
+      "MDR-20281753",
+      "MDR-20300585",
+      "MDR-20354554",
+      "MDR-20355154",
+      "MDR-20461276",
+      "MDR-20464656",
+      "MDR-20499285",
+      "MDR-20558596",
+      "MDR-20598243",
+      "MDR-20651916",
+      "MDR-20651947",
+      "MDR-20656676",
+      "MDR-20657567",
+      "MDR-20677239",
+      "MDR-20760999",
+      "MDR-20805616",
+      "MDR-20870709",
+      "MDR-20893954",
+      "MDR-20913388",
+      "MDR-20969367",
+      "MDR-21018468",
+      "MDR-21028157",
+      "MDR-21028392"
+    ]
+  },
+  {
+    "group": "semantic",
+    "query": "material breaking into fragments",
+    "gold": [
+      "MDR-18552443",
+      "MDR-19232120",
+      "MDR-19547877",
+      "MDR-19883709",
+      "MDR-20351147",
+      "MDR-20370457"
+    ]
+  },
+  {
+    "group": "absent",
+    "query": "Z-9999-2099",
+    "gold": []
+  },
+  {
+    "group": "absent",
+    "query": "MDR-999999999",
+    "gold": []
+  },
+  {
+    "group": "absent",
+    "query": "lavender irrigation pipes",
+    "gold": []
+  },
+  {
+    "group": "absent",
+    "query": "piano tuning schedule",
+    "gold": []
+  },
+  {
+    "group": "absent",
+    "query": "railway axle lubrication",
+    "gold": []
+  },
+  {
+    "group": "absent",
+    "query": "hospital CT-03 service invoice",
+    "gold": []
+  }
 ]
