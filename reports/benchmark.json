@@ -1,0 +1,184 @@
+{
+  "python": "3.12.16",
+  "machine": "x86_64",
+  "keyword": {
+    "hit_at_1": 0.5625,
+    "recall_at_2": 0.5625,
+    "mrr": 0.5625,
+    "median_ms": 0.023201,
+    "p95_ms": 0.05583,
+    "rows": [
+      {
+        "query": "inventory badge",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "asset identity",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "asset tag looks wrong",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "identifier does not match",
+        "gold": "D1",
+        "rank": 0
+      },
+      {
+        "query": "calendar mismatch",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "scheduling review",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "appointment dates disagree",
+        "gold": "D2",
+        "rank": 0
+      },
+      {
+        "query": "timetable conflict",
+        "gold": "D2",
+        "rank": 0
+      },
+      {
+        "query": "duplicate archive",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "records reconciliation",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "same filing appears twice",
+        "gold": "D3",
+        "rank": 0
+      },
+      {
+        "query": "repeated historical record",
+        "gold": "D3",
+        "rank": 0
+      },
+      {
+        "query": "ownership handoff",
+        "gold": "D4",
+        "rank": 1
+      },
+      {
+        "query": "assignment review",
+        "gold": "D4",
+        "rank": 1
+      },
+      {
+        "query": "someone else now owns it",
+        "gold": "D4",
+        "rank": 0
+      },
+      {
+        "query": "transfer of responsibility",
+        "gold": "D4",
+        "rank": 0
+      }
+    ]
+  },
+  "model": "minishlab/potion-base-2M",
+  "revision": "389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da",
+  "embedding": {
+    "hit_at_1": 1,
+    "recall_at_2": 1,
+    "mrr": 1.0,
+    "median_ms": 0.053062,
+    "p95_ms": 0.108659,
+    "rows": [
+      {
+        "query": "inventory badge",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "asset identity",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "asset tag looks wrong",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "identifier does not match",
+        "gold": "D1",
+        "rank": 1
+      },
+      {
+        "query": "calendar mismatch",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "scheduling review",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "appointment dates disagree",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "timetable conflict",
+        "gold": "D2",
+        "rank": 1
+      },
+      {
+        "query": "duplicate archive",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "records reconciliation",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "same filing appears twice",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "repeated historical record",
+        "gold": "D3",
+        "rank": 1
+      },
+      {
+        "query": "ownership handoff",
+        "gold": "D4",
+        "rank": 1
+      },
+      {
+        "query": "assignment review",
+        "gold": "D4",
+        "rank": 1
+      },
+      {
+        "query": "someone else now owns it",
+        "gold": "D4",
+        "rank": 1
+      },
+      {
+        "query": "transfer of responsibility",
+        "gold": "D4",
+        "rank": 1
+      }
+    ]
+  }
+}

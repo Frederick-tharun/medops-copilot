@@ -1,0 +1,66 @@
+[
+  [
+    "inventory badge",
+    "D1"
+  ],
+  [
+    "asset identity",
+    "D1"
+  ],
+  [
+    "asset tag looks wrong",
+    "D1"
+  ],
+  [
+    "identifier does not match",
+    "D1"
+  ],
+  [
+    "calendar mismatch",
+    "D2"
+  ],
+  [
+    "scheduling review",
+    "D2"
+  ],
+  [
+    "appointment dates disagree",
+    "D2"
+  ],
+  [
+    "timetable conflict",
+    "D2"
+  ],
+  [
+    "duplicate archive",
+    "D3"
+  ],
+  [
+    "records reconciliation",
+    "D3"
+  ],
+  [
+    "same filing appears twice",
+    "D3"
+  ],
+  [
+    "repeated historical record",
+    "D3"
+  ],
+  [
+    "ownership handoff",
+    "D4"
+  ],
+  [
+    "assignment review",
+    "D4"
+  ],
+  [
+    "someone else now owns it",
+    "D4"
+  ],
+  [
+    "transfer of responsibility",
+    "D4"
+  ]
+]
