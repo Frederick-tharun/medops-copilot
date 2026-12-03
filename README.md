@@ -1,66 +1,85 @@
-# MedOps Copilot
+# MedOps Copilot · CT evidence desk
 
-A local review desk for a fictional CT-03 equipment register. Select a service event, inspect its draft and cited document, then approve or reject it. Approval saves the reviewed text to SQLite. All records are invented. The app has no connection to equipment, patients or service systems.
+Search 235 public FDA records by topic, manufacturer, device brand, problem or source ID. Filter by source and date, open the original record, select evidence, and approve or reject a cited internal note. The default desk runs entirely locally after dependency installation. No paid key is required.
 
-## Launch from a clean clone
+## Install alongside your current Mac practice branch
 
-Use Python 3.12 and Git. From the folder containing the downloaded bundle:
+Download medops-copilot-v2.bundle to Downloads. Open a Terminal **inside your existing clone**. These commands create a detached sibling worktree at the verified release. Your current branch, changes, practice commits, virtual environment and SQLite file stay in their current directory. Use a new sibling path if the target already exists.
 
 ```sh
-git clone medops-copilot.bundle medops-copilot
-cd medops-copilot
-python -m pip install uv==0.13.9
+git bundle verify "$HOME/Downloads/medops-copilot-v2.bundle" &&
+git fetch --no-tags "$HOME/Downloads/medops-copilot-v2.bundle" refs/heads/main &&
+git merge-base --is-ancestor a31d70e FETCH_HEAD &&
+git worktree add --detach ../medops-copilot-fda FETCH_HEAD &&
+cd ../medops-copilot-fda
+```
+
+If you started from the v1 ZIP and have no Git history, clone the bundle into a fresh folder instead: `git clone "$HOME/Downloads/medops-copilot-v2.bundle" medops-copilot-fda`, then `cd medops-copilot-fda`. The v2 ZIP also works in an empty folder.
+
+With uv available (v1 used 0.13.9), run:
+
+```sh
+uv python install 3.12
 uv sync --frozen
-uv run --frozen python app.py
-```
-
-The ZIP contains the same tracked source. Extract it and start at the pip command. On Windows, use `py -3.12 -m pip install uv==0.13.9` if needed. Open http://127.0.0.1:5050. Dependencies download once. The desk itself requires no network, API account or model download. Stop with Ctrl+C.
-
-Try E02 and inspect D1. Choose Reject draft. Prepare E02 again and approve. E03 demonstrates missing evidence. Review survives browser refresh while the same server runs. Pending reviews expire on process restart. Saved requests persist in `requests.sqlite`. Inspect them after an approval:
-
-```sh
-uv run --frozen python -c "import sqlite3; print(sqlite3.connect('requests.sqlite').execute('select id,draft from requests').fetchall())"
 uv run --frozen python -m unittest -v
+MEDOPS_PORT=5051 uv run --frozen python app.py
 ```
 
-## Implementation and ownership
+Open http://127.0.0.1:5051. Start with **image rotation**, then try **Z-0037-2025**. Choose **Review Z-0037-2025**, read the note and choose **Approve and save**. Search the same ID under MAUDE to see abstention. Close the server with Ctrl+C. Use `git switch -c my-fda-exercises` inside the new worktree if you want to commit exercises.
 
-Each short fictional policy is one LangChain Document with a stable ID. A BaseRetriever ranks by unique token overlap and discards zero-overlap documents. The selected event must corroborate one of the first two candidates via its curated document link. A LangChain prompt template produces a deterministic, extractive draft with event and document citations. This bounded generation choice lets a reviewer trace every routing statement. There is no generative language model in the default demo.
+## Optional semantic mode
 
-LangGraph owns the typed workflow: history → retrieve → draft → interrupt → decision → save. Missing evidence and rejection terminate without creating a database. The app binds the reviewed draft to a signed session and run ID, checks form tokens, serializes decisions within the local process and makes repeated database writes idempotent. The human owns the decision. The author owns synthetic labels, document links and evaluation assumptions. A production owner would need authenticated roles, durable checkpoints, versioned evidence and an audit policy. Scope is a single-process local demo.
-
-## Retrieval evaluation
+Install the optional locked dependencies, download the model once, then run with its path. The model2vec snapshot is pinned to a commit. It takes about 8 MB for the files used here.
 
 ```sh
 uv sync --frozen --extra benchmark
-uv run --frozen --extra benchmark python benchmark.py
+uv run --frozen --extra benchmark python -c 'from huggingface_hub import snapshot_download; from ranking import MODEL,REVISION; snapshot_download(MODEL,revision=REVISION,local_dir=".model",ignore_patterns=["onnx/*"])'
+MEDOPS_MODEL_DIR="$PWD/.model" MEDOPS_PORT=5051 uv run --frozen --extra benchmark python app.py
 ```
 
-The first embedding run downloads the public, revision-pinned [potion-base-2M model](https://huggingface.co/minishlab/potion-base-2M). To run offline, pass `--model-dir PATH` pointing to the unpacked snapshot at the revision in benchmark.py. The benchmark encodes four passages once and ranks by cosine similarity. Both methods use identical document text, fixed corpus-order tie breaks and 16 frozen, single-label queries. Each query runs ten times after one warm-up. Timings include query encoding or tokenization and ranking. They exclude model loading and indexing.
+Choose Semantic and search **rust on needle guide**. A retrieved record is a candidate for human inspection. Similarity cannot establish whether any particular scanner is affected.
 
-| Method | Hit@1 | Recall@2 | MRR | Median ms | p95 ms |
-|---|---:|---:|---:|---:|---:|
-| Keyword | 9/16 | 9/16 | 0.563 | 0.023 | 0.056 |
-| Pretrained embedding | 16/16 | 16/16 | 1.000 | 0.053 | 0.109 |
+## Data and provenance
 
-See [measured query-level output](reports/benchmark.json). With one relevant passage, Recall@2 is the fraction for which it appears in the first two. MRR averages reciprocal rank, assigning zero to omissions. Lexical matching misses “timetable conflict” for calendar mismatch. Dense ranking can return a nearest neighbor even for an irrelevant query. These tiny, author-labeled data favor simple topics. They cannot establish generalization or safety. A stronger evaluation would hold out new event types, add negatives and measure false acceptance and citation accuracy separately. The desk keeps the cheaper keyword method because events use controlled vocabulary and have curated links. The benchmark deliberately excludes that link from both rankers.
+The included snapshot covers JAK product-code device recalls **initiated** from 2024-01-01 through 2024-12-31 and MAUDE reports **received** over the same dates. Some recall identifiers end in 2025. Each card links to FDA's record and a record-specific openFDA query.
 
-## Docker
+| Source | API total | Rows fetched | Unique IDs |
+|---|---:|---:|---:|
+| Device recall | 23 | 23 | 23 recall product numbers |
+| MAUDE | 212 | 212 | 212 MDR report keys |
+
+The checked-in fixture includes the retrieval timestamp, exact paginated URLs, query filters and a normalized-record SHA-256. Several distinct recall product numbers describe the same issue. Report counts cannot estimate incidence or prove causation. JAK membership may include accessories. There are no local asset or maintenance logs in the search index.
 
 ```sh
-docker build -t medops-copilot .
-docker run --rm -p 127.0.0.1:5050:5050 -v medops-records:/records medops-copilot
+uv run --frozen python ingest.py --output snapshot.new.json
 ```
 
-## Publish a new private repository
+The importer limits each endpoint to ten pages of 100, checks raw and unique totals, and replaces the output only after validation. FDA can revise historic data. Compare the new records hash and coverage before adopting a refresh. Recall titles are concise author-written topics keyed by product recall number, derived from the source reason. Unmapped future recalls receive a generic title. MAUDE titles use the matching device brand and details use structured product problems. Patient records, contact fields, narratives, recall actions and GMDN content are excluded. Some FDA problem lists repeat terms.
 
-From a bundle clone, the origin initially points to the local bundle. The following POSIX shell commands check the login, create a **new private** repository and push only if creation succeeds. Run from the cloned project. The separate remote name preserves the bundle origin.
+[Device recalls](https://open.fda.gov/apis/device/recall/) · [MAUDE](https://open.fda.gov/apis/device/event/) · [JAK classification](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpcd/classification.cfm?id=JAK) · [openFDA licensing and exceptions](https://open.fda.gov/license/)
+
+## Retrieval experiment
 
 ```sh
-gh auth login --hostname github.com
-test "$(gh api user --jq .login)" = "Frederick-tharun" &&
-  gh auth setup-git &&
-  gh repo create Frederick-tharun/medops-copilot --private --source=. --remote=portfolio --push
+uv run --frozen --extra benchmark python benchmark.py --model-dir .model
 ```
 
-[Beginner VS Code course](COURSE.md) · [Official LangGraph interrupt guide](https://docs.langchain.com/oss/python/langgraph/interrupts) · [LangChain retrieval guide](https://docs.langchain.com/oss/python/langchain/retrieval)
+The 20 author-labeled evaluation queries were frozen before measuring results. Neither ranker was trained on them. Both search the same 235 records and share exact-ID handling. Topic labels allow multiple relevant records. Five warm repetitions per query measure timing. Model loading and indexing are excluded. The keyword baseline ranks by inverse-document-frequency weighted overlap and requires half the query tokens to match. The embedding alternative ranks normalized vectors by cosine similarity and discards scores below 0.45. These thresholds are heuristics.
+
+| Method | Exact ID first | Semantic first | Absent cases abstained | Median / p95 ms |
+|---|---:|---:|---:|---:|
+| Keyword | 6/6 | 1/8 | 6/6 | 0.055 / 0.109 |
+| Embedding + ID lookup | 6/6 | 7/8 | 5/6 | 0.089 / 0.217 |
+
+The embedding method returned public reports for a query about a hospital service invoice. No such invoices exist here. An exact ID demonstrates deterministic lookup. The paraphrase and absent-query groups expose the real tradeoff. The small, author-labeled sample supports a demo comparison. It cannot establish external validity. See [query-level measured results](reports/benchmark.json).
+
+## Architecture and limits
+
+LangChain Documents carry source metadata through retrieval. LangGraph routes search → evidence selection → extractive draft → explicit decision → SQLite save. No evidence ends the graph. Rejection ends it before persistence. SQLite uses a unique run ID. Process-local checkpoints support browser refresh and expire on restart. Only approved notes persist in review-notes.sqlite. There is no external messaging action, generative LLM or device-control integration. The app owner curates the fields and labels. The reviewer owns selection and approval. The system is a single-user local demo.
+
+```sh
+docker build -t medops-copilot:v2 .
+docker run --rm -p 127.0.0.1:5051:5050 -v medops-fda-notes:/records medops-copilot:v2
+```
+
+[Two-day VS Code walkthrough](COURSE.md) · [LangGraph interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)

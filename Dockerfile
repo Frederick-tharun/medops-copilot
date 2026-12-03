@@ -4,7 +4,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 WORKDIR /app
 COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
-COPY app.py workflow.py ./
+COPY app.py workflow.py ranking.py ./
 COPY templates templates
 COPY data data
 RUN useradd --create-home desk && mkdir /records && chown desk /records

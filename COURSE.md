@@ -1,51 +1,39 @@
-# Build the CT-03 review desk in two days
+# Two days in VS Code · from one line to a reviewed FDA note
 
-Keep a clone open as a reference. Do the exercises in a second, empty directory so you can compare each experiment with working code.
+## Day 1 — read the evidence and build search
 
-## Day 1 · From an empty folder to a cited draft
-
-1. In VS Code choose File → Open Folder and create an empty folder called medops-lab. Choose Terminal → New Terminal. Create first.py with a single line:
-
-   ```python
-   print("CT-03")
-   ```
-
-   Save, then run `python first.py`. Checkpoint: the terminal prints CT-03. Change the string and predict the output. If Python is missing, install Python 3.12 and reopen the terminal.
-
-2. Copy pyproject.toml and uv.lock from the reference into the lab. Run `python -m pip install uv==0.13.9` then `uv sync --frozen`. With the VS Code Python extension, select Python: Select Interpreter and choose the lab’s .venv. Run `uv run python -c "import langgraph; print('ready')"`. Explain why a lockfile includes indirect dependencies.
-
-3. Create a data folder and copy the two fixture files history.json and documents.json. In first.py add these lines:
+1. Create an empty medops-lab folder and open it with VS Code. In Explorer create first.py. Type just `print("JAK")`, save, open Terminal → New Terminal, and run `python3 first.py`. Checkpoint: JAK appears. Find that code on the FDA classification page linked in the README.
+2. Keep the release open in a second window. Copy pyproject.toml, uv.lock and data/public.json into the same relative paths in the lab. Run `uv sync --frozen`. Choose Python: Select Interpreter and select .venv. Replace the one-line program with:
 
    ```python
    import json
    from pathlib import Path
-   rows = json.loads(Path("data/history.json").read_text())
-   for key, asset, date, note, source in rows:
-       print(key, asset, note, source)
+   snapshot = json.loads(Path("data/public.json").read_text())
+   for source, counts in snapshot["coverage"].items():
+       print(source, counts["raw"], counts["unique"])
    ```
 
-   Run the file. Identify the event with no linked source. Explain why an event ID and a document ID describe different evidence.
-
-4. Rebuild workflow.py from the reference in sections. Start with imports through KeywordRetriever, then run `uv run python -c "from workflow import KeywordRetriever; print(KeywordRetriever().invoke('badge'))"`. Check metadata for D1. Try “identifier does not match” and explain what token overlap misses. Add State, history, retrieve, FORM and draft. Run the following as probe.py:
+   Run `uv run python first.py`. Expect 23/23 and 212/212. Exercise: print the first record's source URL. Explain why the raw count and unique count can differ and why a unique report is not a unique failure.
+3. Copy ranking.py and workflow.py. Create probe.py:
 
    ```python
-   from workflow import history, retrieve, draft
-   state = {"event_id": "E02"}
-   state.update(history(state))
-   state.update(retrieve(state))
-   print(draft(state)["draft"])
+   from workflow import EvidenceRetriever
+   for doc in EvidenceRetriever(kind="recall").invoke("image rotation")[:3]:
+       print(doc.metadata["id"], doc.metadata["date"], doc.page_content)
    ```
 
-   Checkpoint: both E02 and D1 appear in the text. Identify the exact sentence in the source.
+   Compare this result with a nonexistent ID. Change kind to event. Checkpoint: each result must satisfy its source filter. Explain why two distinct recall IDs can have identical topic descriptions.
+4. Read normalize in ingest.py. Trace one field from API row to card. Exercise: identify two excluded fields and explain why neither is needed to review public evidence. Run the ingestion command to a new file. Compare hashes and totals with the shipped fixture.
 
-## Day 2 · Approval, evaluation and a demo
+## Day 2 — own the decision and measure retrieval
 
-5. Add review and build_graph from the reference. Trace the conditional edges with your finger. Add app.py and templates/desk.html. Run `uv run python app.py`, open the local address in the README, and reject E02. In a fresh lab there should be no requests.sqlite file. Repeat with E03. Approve E02 and inspect SQLite with the README command. Explain why placing a write before interrupt could duplicate a side effect on resume.
+5. Copy app.py and templates/desk.html. Run the Mac launch command in the README. Inspect Z-0037-2025, reject it, then approve a new draft. Use the following command in the lab after approval:
 
-6. Copy test_app.py and run `uv run python -m unittest -v`. Read test_stale_tab. Predict the status if an older page approves a superseded draft. Add an assertion that approving E01 cites D2 and E01. Checkpoint: each test gets a temporary database and all tests pass.
+   ```sh
+   uv run python -c 'import sqlite3; print(sqlite3.connect("review-notes.sqlite").execute("select draft from notes").fetchall())'
+   ```
 
-7. Copy queries.json into data and benchmark.py into the lab. Run both evaluation commands from the README. Open the per-query rows. Pick one disagreement and explain the tokenization and label behind it. Add four new labeled paraphrases **before** running them. Keep their scores separate from the original 16. Explain why repeating a query ten times helps timing but does not increase the number of independent quality examples.
-
-8. Open Source Control, initialize Git, copy .gitignore from the reference and stage only source, fixtures, lock and tests. Commit once for the workflow and once for your evaluation change. Review the diff before each commit. Compare .github/workflows/check.yml and Dockerfile with the commands you ran. Practice a 90-second demo: show the evidence, reject a draft, trigger a missing document, approve a new draft, then show one retrieval failure.
-
-**Interview prompts.** What did you own? Explain the data contract, label choices and approval boundary. Why a graph? Show which edges make saving unreachable without approval. What does the benchmark measure? Separate ranking from the integrity check and human review. What breaks with two workers? The in-memory checkpoint and process lock are local, so production requires a shared transactional design.
+   Checkpoint: exactly one note in a fresh lab. Explain why the database write follows the second LangGraph interrupt.
+6. Copy test_app.py and run `uv run python -m unittest -v`. Read the stale-tab and source-filter tests. Exercise: add a test that a reversed date range returns HTTP 400. Verify the new test passes.
+7. Copy benchmark.py and data/queries.json. Follow the semantic install and benchmark commands. Compare one missed paraphrase and one false match with their gold IDs. Exercise: write three additional untouched queries in a separate file before trying either ranker. Explain why exact-ID success and high paraphrase accuracy measure different capabilities.
+8. Practice a 90-second interview demo. Open a source record, show a paraphrase search, reject one draft, approve another, and explain the invoice false positive. State who wrote the topic summaries, who reported the incidents and who decides which evidence belongs in an internal note. Explain what additional evaluation and access controls would be needed for multi-user deployment.

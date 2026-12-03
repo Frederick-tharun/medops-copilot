@@ -1,6 +1,6 @@
 [project]
 name = "medops-copilot"
-version = "0.1.0"
+version = "0.2.0"
 requires-python = ">=3.12,<3.13"
 dependencies = ["langchain-core==1.2.19", "langgraph==1.1.2", "flask==3.1.3"]
 

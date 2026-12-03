@@ -4,7 +4,10 @@ permissions:
   contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -14,4 +17,5 @@ jobs:
       - run: uv sync --frozen
       - run: uv run --frozen python -m unittest -v
       - run: uv run --frozen python benchmark.py --keyword-only
-      - run: docker build -t medops-copilot .
+      - if: runner.os == 'Linux'
+        run: docker build -t medops-copilot .

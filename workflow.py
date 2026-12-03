@@ -1,4 +1,7 @@
 """Search and review the bundled public CT evidence collection."""
+import os
+from functools import lru_cache
+from ranking import exact_id, embedding_search
 import json
 import math
 import re
@@ -27,21 +30,30 @@ WORDS = [tokens(d.page_content) for d in DOCS]
 DF = Counter(t for words in WORDS for t in words)
 IDF = {t: math.log(1 + len(DOCS)/n) for t,n in DF.items()}
 
+@lru_cache(maxsize=1)
+def semantic_rank(path):
+    return embedding_search(path,DOCS)
+
 class EvidenceRetriever(BaseRetriever):
+    method: str = "keyword"
     kind: str = ""
     after: str = ""
     before: str = ""
 
     def _get_relevant_documents(self,query,*,run_manager):
         q = tokens(query)
-        identity = re.fullmatch(r"(?:Z-[0-9]+-[0-9]+|MDR-[0-9]+|[0-9]{6,})",query.strip(),re.I)
+        identity = exact_id(query)
+        if self.method == "semantic":
+            order = semantic_rank(os.environ["MEDOPS_MODEL_DIR"])(query)
+            by_id = {d.metadata["id"]:d for d in DOCS}
+            return [by_id[k] for k in order if self.includes(by_id[k].metadata)]
         hits = []
         for doc,words in zip(DOCS,WORDS):
             r = doc.metadata
-            if self.kind and r["kind"] != self.kind or self.after and r["date"] < self.after or self.before and r["date"] > self.before:
+            if not self.includes(r):
                 continue
             if identity:
-                if query.strip().upper() in (r["id"],r["id"].removeprefix("MDR-")):
+                if identity == r["id"]:
                     return [doc]
                 continue
             common = q & words
@@ -49,8 +61,14 @@ class EvidenceRetriever(BaseRetriever):
                 hits.append((sum(IDF[t] for t in sorted(common)),doc))
         return [doc for _,doc in sorted(hits,key=lambda h:(-h[0],h[1].metadata["id"]))]
 
+    def includes(self,r):
+        return ((not self.kind or r["kind"]==self.kind)
+                and (not self.after or r["date"]>=self.after)
+                and (not self.before or r["date"]<=self.before))
+
 class State(TypedDict,total=False):
     request_id: str
+    method: str
     query: str
     kind: str
     after: str
@@ -61,7 +79,7 @@ class State(TypedDict,total=False):
     status: str
 
 def retrieve(state):
-    retriever = EvidenceRetriever(**{k:state.get(k,"") for k in ("kind","after","before")})
+    retriever = EvidenceRetriever(method=state.get("method","keyword"),**{k:state.get(k,"") for k in ("kind","after","before")})
     hits = [d.metadata for d in retriever.invoke(state["query"])[:10]]
     return {"hits":hits,"status":"Select evidence" if hits else "No matching evidence"}
 
