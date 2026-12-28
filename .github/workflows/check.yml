@@ -1,21 +1,117 @@
-name: Demo checks
-on: [push, pull_request]
+name: MedOps verification
+on:
+  push:
+    branches: ['**']
+    tags: ['v*.*.*']
+  pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: medops-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type == 'branch' }}
+
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.13.9"
           python-version: "3.12"
-      - run: python -m pip install uv==0.13.9
-      - run: uv sync --frozen
-      - run: uv run --frozen python -m unittest -v
-      - run: uv run --frozen python benchmark.py --keyword-only
-      - if: runner.os == 'Linux'
-        run: docker build -t medops-copilot .
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uvx ruff@0.17.7 check --select E4,E7,E9,F .
+      - run: uv run --locked python -m unittest -v
+      - run: uv run --locked python benchmark.py --keyword-only > keyword.json
+
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MEDOPS_MODEL_DIR: ${{ github.workspace }}/.model
+      MEDOPS_RERANK_DIR: ${{ github.workspace }}/.reranker
+      MEDOPS_DEVICE: cpu
+      OMP_NUM_THREADS: "2"
+      HF_HUB_DISABLE_XET: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.13.9"
+          python-version: "3.12"
+          enable-cache: true
+          cache-suffix: models
+      - run: uv sync --locked --extra benchmark
+      - run: .venv/bin/python download_models.py
+      - name: Check frozen rankings with local models
+        run: MEDOPS_INTEGRATION=1 HF_HUB_OFFLINE=1 .venv/bin/python -m unittest -v test_search.RealModels
+      - name: Benchmark all retrieval methods
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: |
+          for dataset in dev frozen expanded; do
+            .venv/bin/python benchmark.py --dataset "$dataset" --out "$RUNNER_TEMP/benchmarks"
+          done
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: hybrid-benchmarks
+          path: ${{ runner.temp }}/benchmarks/
+          if-no-files-found: error
+          retention-days: 14
+      - run: docker build --build-arg EXTRA=rerank -t medops-ml:check .
+      - run: scripts/docker_smoke.sh medops-ml:check rerank
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: docker build -t medops:check --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+      - run: scripts/docker_smoke.sh medops:check
+      - if: github.ref_type == 'tag' && github.event_name == 'push'
+        run: docker save medops:check -o medops.tar
+      - if: github.ref_type == 'tag' && github.event_name == 'push'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: checked-image
+          path: medops.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: [test, models, container]
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: checked-image
+      - name: Publish the tested base image to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [[ $GITHUB_REF_NAME =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_REF_NAME"
+          docker load -i medops.tar
+          docker tag medops:check "$image"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"

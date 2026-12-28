@@ -1,0 +1,338 @@
+[
+  {
+    "group": "exact",
+    "query": "MDR-18516424",
+    "gold": [
+      "MDR-18516424"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18552443",
+    "gold": [
+      "MDR-18552443"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18585099",
+    "gold": [
+      "MDR-18585099"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18655804",
+    "gold": [
+      "MDR-18655804"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18655810",
+    "gold": [
+      "MDR-18655810"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18710098",
+    "gold": [
+      "MDR-18710098"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18667859",
+    "gold": [
+      "MDR-18667859"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "exact",
+    "query": "MDR-18668386",
+    "gold": [
+      "MDR-18668386"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "synonym",
+    "query": "oxidation of needle guide",
+    "gold": [
+      "Z-0037-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "synonym",
+    "query": "beam bouncing from gantry cover",
+    "gold": [
+      "Z-1756-2024"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "synonym",
+    "query": "broken wired hand controller",
+    "gold": [
+      "Z-0575-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "synonym",
+    "query": "electrical jolt SOMATOM",
+    "gold": [
+      "MDR-18516424"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "medical",
+    "query": "central axis needle guide damage",
+    "gold": [
+      "Z-0037-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "medical",
+    "query": "thoracic navigation system loss of power",
+    "gold": [
+      "MDR-18689270"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "medical",
+    "query": "radiofrequency interference application program",
+    "gold": [
+      "MDR-18668386"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "medical",
+    "query": "ILLUMISITE material fragmentation",
+    "gold": [
+      "MDR-18552443"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "abbreviation",
+    "query": "RFI ILLUMISITE",
+    "gold": [
+      "MDR-18668386"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "abbreviation",
+    "query": "120V 60HZ SPIN",
+    "gold": [
+      "MDR-18689270"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "abbreviation",
+    "query": "CT planning box patient ID",
+    "gold": [
+      "Z-0583-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "abbreviation",
+    "query": "SOMATOM AS shock",
+    "gold": [
+      "MDR-18516424"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "typo",
+    "query": "corosion needle guid",
+    "gold": [
+      "Z-0037-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "typo",
+    "query": "gantry lazer reflection",
+    "gold": [
+      "Z-1756-2024"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "typo",
+    "query": "wirred hand swich impact",
+    "gold": [
+      "Z-0575-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "typo",
+    "query": "ILLUMISITE fragmentaton connection",
+    "gold": [
+      "MDR-18552443"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "multi",
+    "query": "ILLUMISITE transmission incorrect message",
+    "gold": [
+      "MDR-18669120"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "multi",
+    "query": "BRILLIANCE algorithm execution",
+    "gold": [
+      "MDR-18585099"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "multi",
+    "query": "NL4000 computer issue",
+    "gold": [
+      "MDR-18512395"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "multi",
+    "query": "patient identifier software planning update",
+    "gold": [
+      "Z-0583-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "paraphrase",
+    "query": "mechanical blow to switch",
+    "gold": [
+      "Z-0575-2025"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "paraphrase",
+    "query": "reflected marking beam",
+    "gold": [
+      "Z-1756-2024"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "paraphrase",
+    "query": "pieces breaking off ILLUMISITE",
+    "gold": [
+      "MDR-18552443"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "semantic",
+    "category": "paraphrase",
+    "query": "SPIN system won't turn on",
+    "gold": [
+      "MDR-18689270"
+    ],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "unsupported",
+    "query": "gardening equipment inventory",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "unsupported",
+    "query": "municipal tax rates",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "unsupported",
+    "query": "classical guitar chords",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "unsupported",
+    "query": "pastry recipes",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "negative",
+    "query": "CT scanner warranty pricing",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "negative",
+    "query": "ILLUMISITE purchase order",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "negative",
+    "query": "SOMATOM operator training dates",
+    "gold": [],
+    "provisional": true
+  },
+  {
+    "group": "absent",
+    "category": "negative",
+    "query": "needle guide supplier discounts",
+    "gold": [],
+    "provisional": true
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "query": "needle guide axis corrosion",
+    "gold": [
+      "Z-0037-2025"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "patient ID planning box",
+    "gold": [
+      "Z-0583-2025"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "light reflected by gantry",
+    "gold": [
+      "Z-1756-2024"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "hand switch impact",
+    "gold": [
+      "Z-0575-2025"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "NL4000 software problem",
+    "gold": [
+      "MDR-18512395"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "thoracic navigation failure to power up",
+    "gold": [
+      "MDR-18689270"
+    ],
+    "provisional": true,
+    "group": "semantic"
+  },
+  {
+    "query": "CT equipment leasing costs",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  },
+  {
+    "query": "hospital scanner maintenance billing",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  },
+  {
+    "query": "patient parking fees",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  },
+  {
+    "query": "CT appointment cancellation policy",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  },
+  {
+    "query": "gantry shipping quotation",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  },
+  {
+    "query": "office printer supplies",
+    "gold": [],
+    "provisional": true,
+    "group": "absent"
+  }
+]
