@@ -1,5 +1,8 @@
-.git
-.venv
-.model
-*.sqlite*
-__pycache__
+*
+!pyproject.toml
+!uv.lock
+!app.py
+!ranking.py
+!workflow.py
+!templates/desk.html
+!data/public.json

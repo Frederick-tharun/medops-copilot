@@ -1,0 +1,1591 @@
+{
+  "dataset": "dev",
+  "python": "3.12.16",
+  "machine": "arm64",
+  "device": "cpu",
+  "snapshot_sha256": "013507f8ba53075aa5d89f2b95eb379ecc1aa8a7378a7ff5a083db55211d1b9e",
+  "settings": {
+    "k": 60,
+    "depth": 20,
+    "shortlist": 10,
+    "limit": 5,
+    "bm25_min": 6.5,
+    "cosine_min": 0.6,
+    "logit_min": -1.0
+  },
+  "setup_ms": {
+    "keyword": 0.6969579990254715,
+    "bm25": 0.9797500097192824,
+    "encoder": 25.333250014227815,
+    "vectors": 9.014084003865719,
+    "cross": 822.2350829892093
+  },
+  "results": {
+    "keyword": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 0.02402049722149968,
+          "p95_ms": 0.040333005017600954,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 1,
+          "fpr": 0
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 0.028896007279399782,
+          "p95_ms": 0.041750012314878404,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.02243749622721225,
+          "p95_ms": 0.025332992663607,
+          "abstention": 1,
+          "fpr": 0
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 6,
+          "top5": [
+            "Z-0037-2025",
+            "MDR-19730975",
+            "MDR-19730998",
+            "MDR-19762285",
+            "MDR-19804574"
+          ],
+          "times": [
+            0.03804200969170779,
+            0.031916992156766355,
+            0.030666007660329342,
+            0.03041699528694153,
+            0.029542003176175058
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.030166003853082657,
+            0.0262079993262887,
+            0.02733300789259374,
+            0.025457993615418673,
+            0.02462499833200127
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 3,
+          "top5": [
+            "Z-1756-2024",
+            "Z-1871-2024",
+            "Z-1872-2024"
+          ],
+          "times": [
+            0.02924998989328742,
+            0.026833004085347056,
+            0.026249996153637767,
+            0.026291992980986834,
+            0.02633300027810037
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            0.02516699896659702,
+            0.023832995793782175,
+            0.022833002731204033,
+            0.022207997972145677,
+            0.02158299321308732
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 12,
+          "top5": [
+            "MDR-18512395",
+            "MDR-19009396",
+            "MDR-18700039",
+            "MDR-18700040",
+            "MDR-19392257"
+          ],
+          "times": [
+            0.05237500590737909,
+            0.041750012314878404,
+            0.04062500374857336,
+            0.040333005017600954,
+            0.04020800406578928
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 2,
+          "top5": [
+            "MDR-18689270",
+            "MDR-18691313"
+          ],
+          "times": [
+            0.035541001125238836,
+            0.030167007935233414,
+            0.029000002541579306,
+            0.02879201201722026,
+            0.028167007258161902
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.026749999960884452,
+            0.02420799864921719,
+            0.02329100971110165,
+            0.023375003365799785,
+            0.022249994799494743
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.025332992663607,
+            0.023290995159186423,
+            0.022792009986005723,
+            0.022791995434090495,
+            0.022499996703118086
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.023416010662913322,
+            0.022249994799494743,
+            0.021750005544163287,
+            0.021915999241173267,
+            0.021500003640539944
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.024374996428377926,
+            0.023208005586639047,
+            0.022624997654929757,
+            0.02258399035781622,
+            0.022499996703118086
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.022249994799494743,
+            0.02129199856426567,
+            0.020958003005944192,
+            0.020624996977858245,
+            0.020584004232659936
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.022374995751306415,
+            0.02170799416489899,
+            0.021041007130406797,
+            0.020916995708830655,
+            0.02083399158436805
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 0.10491650027688593,
+          "p95_ms": 0.419708012486808,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 1,
+          "fpr": 0
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 0.10781199671328068,
+          "p95_ms": 0.43245800770819187,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.0919170051929541,
+          "p95_ms": 0.1812919945223257,
+          "abstention": 1,
+          "fpr": 0
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 6,
+          "top5": [
+            "Z-0037-2025",
+            "MDR-19730975",
+            "MDR-19730998",
+            "MDR-19762285",
+            "MDR-19804574"
+          ],
+          "times": [
+            0.10195799404755235,
+            0.08237500151153654,
+            0.07974999607540667,
+            0.07966699195094407,
+            0.07879101030994207
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.1494169991929084,
+            0.19062499632127583,
+            0.14570800703950226,
+            0.1337080029770732,
+            0.13000000035390258
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 3,
+          "top5": [
+            "Z-1756-2024",
+            "Z-1871-2024",
+            "Z-1872-2024"
+          ],
+          "times": [
+            0.08629199874121696,
+            0.0797079992480576,
+            0.07783299952279776,
+            0.07762499444652349,
+            0.0764170108595863
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            0.06224999378900975,
+            0.05937498644925654,
+            0.05879199306946248,
+            0.05816700286231935,
+            0.05750000127591193
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "MDR-18512395"
+          ],
+          "times": [
+            0.44925000111106783,
+            0.43245800770819187,
+            0.4234999942127615,
+            0.419708012486808,
+            0.4173749912297353
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 2,
+          "top5": [
+            "MDR-18689270",
+            "MDR-18691313"
+          ],
+          "times": [
+            0.12241599324624985,
+            0.11512500350363553,
+            0.11366599937900901,
+            0.11395799810998142,
+            0.11537500540725887
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.1867079990915954,
+            0.17991699860431254,
+            0.1812919945223257,
+            0.17512500926386565,
+            0.17904200649354607
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.07595900387968868,
+            0.07395900320261717,
+            0.07062499935273081,
+            0.06925000343471766,
+            0.06987500819377601
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.11754200386349112,
+            0.11379100033082068,
+            0.11041700781788677,
+            0.1078750065062195,
+            0.10908300464507192
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.17324999498669058,
+            0.16637500084470958,
+            0.1661669957684353,
+            0.1674999948590994,
+            0.16354200488422066
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.07029200787656009,
+            0.06825001037213951,
+            0.066791006247513,
+            0.06608299736399204,
+            0.06570800906047225
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.059833007981069386,
+            0.056917007896117866,
+            0.055791999329812825,
+            0.057249999372288585,
+            0.05720800254493952
+          ]
+        }
+      ]
+    },
+    "semantic": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 0.13818750448990613,
+          "p95_ms": 0.16337500710505992,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 0.16666666666666666,
+          "fpr": 0.8333333333333334
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 0.14024999836692587,
+          "p95_ms": 0.16774999676272273,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.13510399730876088,
+          "p95_ms": 0.1609169994480908,
+          "abstention": 0.16666666666666666,
+          "fpr": 0.8333333333333334
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0037-2025"
+          ],
+          "times": [
+            0.16629100719001144,
+            0.15070800145622343,
+            0.13874999422114342,
+            0.1417500025127083,
+            0.13491700519807637
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.14529099280480295,
+            0.13495799794327468,
+            0.13304100139066577,
+            0.13162499817553908,
+            0.13279099948704243
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-1756-2024"
+          ],
+          "times": [
+            0.15324998821597546,
+            0.13587500143330544,
+            0.13566699635703117,
+            0.1322499883826822,
+            0.13258299441076815
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            0.1385000068694353,
+            0.13379199663177133,
+            0.13179201050661504,
+            0.1323329925071448,
+            0.1320000010309741
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 26,
+          "top5": [
+            "MDR-18512395",
+            "MDR-19009396",
+            "MDR-18890869",
+            "MDR-18890874",
+            "MDR-18890919"
+          ],
+          "times": [
+            0.16774999676272273,
+            0.15908399655018002,
+            0.1568750012665987,
+            0.15300000086426735,
+            0.16337500710505992
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 25,
+          "top5": [
+            "MDR-18689270",
+            "MDR-18691313",
+            "MDR-19282293",
+            "MDR-19730163",
+            "MDR-18490872"
+          ],
+          "times": [
+            0.1784999913070351,
+            0.15970900130923837,
+            0.1587919978192076,
+            0.15675000031478703,
+            0.15766698925290257
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 20,
+          "top5": [
+            "MDR-21038903",
+            "MDR-19198990",
+            "Z-0600-2025",
+            "Z-0601-2025",
+            "Z-0602-2025"
+          ],
+          "times": [
+            0.16108399722725153,
+            0.15125000209081918,
+            0.14979099796619266,
+            0.1517080090707168,
+            0.1498749916208908
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 22,
+          "top5": [
+            "MDR-21038903",
+            "MDR-20950108",
+            "MDR-18490872",
+            "MDR-19392766",
+            "Z-0600-2025"
+          ],
+          "times": [
+            0.1609169994480908,
+            0.1478750054957345,
+            0.15033299860078841,
+            0.15179200272541493,
+            0.14983299479354173
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.13787500211037695,
+            0.13137499627191573,
+            0.13462500646710396,
+            0.12437500117812306,
+            0.1296660047955811
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 1,
+          "top5": [
+            "MDR-18900490"
+          ],
+          "times": [
+            0.14041599933989346,
+            0.13412500265985727,
+            0.13516600301954895,
+            0.13291700452100486,
+            0.13112500892020762
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 2,
+          "top5": [
+            "Z-1871-2024",
+            "Z-1872-2024"
+          ],
+          "times": [
+            0.1397500018356368,
+            0.1350419915979728,
+            0.13266601308714598,
+            0.13225000293459743,
+            0.13479198969434947
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.13866700464859605,
+            0.13416699948720634,
+            0.13120900257490575,
+            0.1328750076936558,
+            0.1293340028496459
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 0.2458334929542616,
+          "p95_ms": 0.3019580035470426,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 1,
+          "fpr": 0
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 0.25187499704770744,
+          "p95_ms": 0.3080830065300688,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.2442914919811301,
+          "p95_ms": 0.3019580035470426,
+          "abstention": 1,
+          "fpr": 0
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 5,
+          "top5": [
+            "Z-0037-2025",
+            "MDR-19730975",
+            "MDR-19730998",
+            "MDR-19762285",
+            "MDR-19804574"
+          ],
+          "times": [
+            0.21666700195055455,
+            0.2117910044034943,
+            0.20729200332425535,
+            0.20695800776593387,
+            0.20487500296439976
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.27462499565444887,
+            0.2680829929886386,
+            0.26316699222661555,
+            0.26254099793732166,
+            0.27387498994357884
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 3,
+          "top5": [
+            "Z-1756-2024",
+            "Z-1871-2024",
+            "Z-1872-2024"
+          ],
+          "times": [
+            0.2209169906564057,
+            0.21216699678916484,
+            0.21033300436101854,
+            0.20708299416583031,
+            0.22679199173580855
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            0.29329099925234914,
+            0.22266700398176908,
+            0.20220800070092082,
+            0.19425000937189907,
+            0.19220900139771402
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 5,
+          "top5": [
+            "MDR-18512395",
+            "MDR-19009396",
+            "MDR-18890869",
+            "MDR-18890874",
+            "MDR-18890919"
+          ],
+          "times": [
+            0.33187499502673745,
+            0.3080830065300688,
+            0.299541003187187,
+            0.29587499739136547,
+            0.29104200075380504
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 2,
+          "top5": [
+            "MDR-18689270",
+            "MDR-18691313"
+          ],
+          "times": [
+            0.2663329942151904,
+            0.2566250041127205,
+            0.2652080002008006,
+            0.24883399601094425,
+            0.25491599808447063
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.3052910033147782,
+            0.2984160091727972,
+            0.3019580035470426,
+            0.2914159995270893,
+            0.2952920040115714
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.2142080047633499,
+            0.20420899090822786,
+            0.20308399689383805,
+            0.20966700685676187,
+            0.20229100482538342
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.25150000874418765,
+            0.24624999787192792,
+            0.2431659959256649,
+            0.24541698803659528,
+            0.2422920078970492
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.2929159963969141,
+            0.272749995929189,
+            0.2785830001812428,
+            0.2777500048978254,
+            0.27308298740535975
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.207958000828512,
+            0.19975000759586692,
+            0.19908299145754427,
+            0.1948329881997779,
+            0.24887498875614256
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.24708399723749608,
+            0.21637500321958214,
+            0.1990830060094595,
+            0.19587499264162034,
+            0.18695800099521875
+          ]
+        }
+      ]
+    },
+    "rerank": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 6.2257079989649355,
+          "p95_ms": 15.729833990917541,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 1,
+          "fpr": 0
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 14.306520504760556,
+          "p95_ms": 16.398499996284954,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.28272900090087205,
+          "p95_ms": 0.38062500243540853,
+          "abstention": 1,
+          "fpr": 0
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 5,
+          "top5": [
+            "Z-0037-2025",
+            "MDR-19730975",
+            "MDR-19730998",
+            "MDR-19762285",
+            "MDR-19804574"
+          ],
+          "times": [
+            12.125916997320019,
+            11.992333005764522,
+            12.123917011194862,
+            12.320167006691918,
+            12.380124986520968
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            15.405375001137145,
+            14.306041004601866,
+            14.382540990482084,
+            14.184333995217457,
+            14.254749999963678
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-1756-2024"
+          ],
+          "times": [
+            16.398499996284954,
+            15.843333007069305,
+            15.565333000267856,
+            15.605791006237268,
+            15.729833990917541
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            15.078291995450854,
+            12.886874988907948,
+            12.7316659927601,
+            13.011084010940976,
+            12.700709005002864
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 4,
+          "top5": [
+            "MDR-18512395",
+            "MDR-19009396",
+            "MDR-18890874",
+            "MDR-18890869"
+          ],
+          "times": [
+            17.445124991354533,
+            14.89058299921453,
+            15.006917004939169,
+            15.080457989824936,
+            14.738290992681868
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "MDR-18689270"
+          ],
+          "times": [
+            14.539666008204222,
+            14.183916006004438,
+            14.307000004919246,
+            14.278917005867697,
+            13.905916988733225
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.4590829921653494,
+            0.38062500243540853,
+            0.37045800127089024,
+            0.36387500585988164,
+            0.36504201125353575
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.2681250043679029,
+            0.2548749907873571,
+            0.24887500330805779,
+            0.24720800865907222,
+            0.24783299886621535
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.31866600329522043,
+            0.30499999411404133,
+            0.2998749987455085,
+            0.29929200536571443,
+            0.29733299743384123
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.3493330004857853,
+            0.3410420031286776,
+            0.3422499867156148,
+            0.34116698952857405,
+            0.3367080062162131
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.259916007053107,
+            0.24183400091715157,
+            0.2420410019112751,
+            0.24850000045262277,
+            0.23670800146646798
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.23683300241827965,
+            0.2280409971717745,
+            0.22724999871570617,
+            0.22487499518319964,
+            0.2238329907413572
+          ]
+        }
+      ]
+    },
+    "semantic_ui": {
+      "summary": {
+        "all": {
+          "n": 12,
+          "median_ms": 0.16912500723265111,
+          "p95_ms": 0.2352090086787939,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0,
+          "abstention": 1,
+          "fpr": 0
+        },
+        "semantic": {
+          "n": 6,
+          "median_ms": 0.17439549992559478,
+          "p95_ms": 0.25720799749251455,
+          "hit1": 1,
+          "hit3": 1,
+          "hit5": 1,
+          "mrr": 1.0
+        },
+        "absent": {
+          "n": 6,
+          "median_ms": 0.16593749751336873,
+          "p95_ms": 0.20783299987670034,
+          "abstention": 1,
+          "fpr": 0
+        }
+      },
+      "rows": [
+        {
+          "query": "needle guide axis corrosion",
+          "gold": [
+            "Z-0037-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0037-2025"
+          ],
+          "times": [
+            0.1699170097708702,
+            0.16770799993537366,
+            0.163792006787844,
+            0.16170900198630989,
+            0.18716600607149303
+          ]
+        },
+        {
+          "query": "patient ID planning box",
+          "gold": [
+            "Z-0583-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0583-2025"
+          ],
+          "times": [
+            0.20729200332425535,
+            0.18016700050793588,
+            0.1710840006126091,
+            0.16779100405983627,
+            0.16562499513383955
+          ]
+        },
+        {
+          "query": "light reflected by gantry",
+          "gold": [
+            "Z-1756-2024"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-1756-2024"
+          ],
+          "times": [
+            0.18037500558421016,
+            0.17425000260118395,
+            0.170667000929825,
+            0.16779200814198703,
+            0.16812499961815774
+          ]
+        },
+        {
+          "query": "hand switch impact",
+          "gold": [
+            "Z-0575-2025"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 1,
+          "top5": [
+            "Z-0575-2025"
+          ],
+          "times": [
+            0.1745409972500056,
+            0.16620800306554884,
+            0.16362499445676804,
+            0.16266699822153896,
+            0.16187499568331987
+          ]
+        },
+        {
+          "query": "NL4000 software problem",
+          "gold": [
+            "MDR-18512395"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 12,
+          "top5": [
+            "MDR-18512395",
+            "MDR-19009396",
+            "MDR-18890869",
+            "MDR-18890874",
+            "MDR-18890919"
+          ],
+          "times": [
+            0.25720799749251455,
+            0.2627079957164824,
+            0.2352090086787939,
+            0.22812500537838787,
+            0.22962498769629747
+          ]
+        },
+        {
+          "query": "thoracic navigation failure to power up",
+          "gold": [
+            "MDR-18689270"
+          ],
+          "provisional": true,
+          "group": "semantic",
+          "first": 1,
+          "returned": 2,
+          "top5": [
+            "MDR-18689270",
+            "MDR-18691313"
+          ],
+          "times": [
+            0.2454999921610579,
+            0.22950000129640102,
+            0.22141699446365237,
+            0.21979100711178035,
+            0.2185829944210127
+          ]
+        },
+        {
+          "query": "CT equipment leasing costs",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.2067500026896596,
+            0.2035830111708492,
+            0.20033400505781174,
+            0.2053749922197312,
+            0.1968750002561137
+          ]
+        },
+        {
+          "query": "hospital scanner maintenance billing",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.20899999071843922,
+            0.20783299987670034,
+            0.20337500609457493,
+            0.20133299403823912,
+            0.20087500161025673
+          ]
+        },
+        {
+          "query": "patient parking fees",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.16287500329781324,
+            0.16095800674520433,
+            0.15845800226088613,
+            0.15662499936297536,
+            0.1573750050738454
+          ]
+        },
+        {
+          "query": "CT appointment cancellation policy",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.16833300469443202,
+            0.1662499998928979,
+            0.16741699073463678,
+            0.16404200869146734,
+            0.16349999350495636
+          ]
+        },
+        {
+          "query": "gantry shipping quotation",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.1706249895505607,
+            0.16612499894108623,
+            0.1641669950913638,
+            0.16395800048485398,
+            0.1622080017114058
+          ]
+        },
+        {
+          "query": "office printer supplies",
+          "gold": [],
+          "provisional": true,
+          "group": "absent",
+          "first": 0,
+          "returned": 0,
+          "top5": [],
+          "times": [
+            0.1646250020712614,
+            0.16312499064952135,
+            0.16004200733732432,
+            0.16574999608565122,
+            0.1595840003574267
+          ]
+        }
+      ]
+    }
+  },
+  "expected_models": {
+    "minishlab/potion-base-2M": "389b9f64be5aa4ae7a6bc6fe95ef20ce485ae5da",
+    "cross-encoder/ms-marco-MiniLM-L6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  }
+}
